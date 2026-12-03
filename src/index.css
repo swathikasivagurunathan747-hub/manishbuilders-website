@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------
+   LOCAL FONT FACES
+   ------------------------------------------------------------- */
+/* D-DIN */
+@font-face {
+  font-family: 'D-DIN';
+  src: url('/fonts/D-DIN.woff2') format('woff2'),
+    url('/fonts/D-DIN.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'D-DIN';
+  src: url('/fonts/D-DIN-Bold.woff2') format('woff2'),
+    url('/fonts/D-DIN-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Manrope (Full weight spectrum: ExtraLight 200 to ExtraBold 800) */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/Manrope-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Caveat / Signature Script for "Construction." */
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/Caveat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Satisfy';
+  src: url('/fonts/Satisfy.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------
+   TAILWIND 4 THEME EXTENSIONS
+   ------------------------------------------------------------- */
+@theme {
+  --color-brand-primary: #171A1C;
+  --color-brand-secondary: #25292B;
+  --color-brand-navy: #0E1A24;
+  --color-brand-accent: #C49A59;
+  --color-brand-accent-hover: #b08746;
+  --color-brand-gold: #C49A59;
+  --color-brand-light: #F3F0E9;
+  --color-brand-white: #FFFFFF;
+  --color-brand-muted: #A5A5A5;
+  --color-brand-border: rgba(255, 255, 255, 0.18);
+
+  --font-din: 'D-DIN', -apple-system, sans-serif;
+  --font-heading-thin: 'Manrope', sans-serif;
+  --font-script: 'Caveat', 'Satisfy', cursive;
+}
+
+/* -------------------------------------------------------------
+   BASE GLOBAL STYLES
+   ------------------------------------------------------------- */
+@layer base {
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'D-DIN', sans-serif;
+    font-weight: 400;
+    background-color: #0E1A24;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'D-DIN', sans-serif;
+    background-color: #0E1A24;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+}
+
+/* Vertical Text Utilities */
+.writing-mode-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Custom Scroll Animation */
+@keyframes scrollWheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scrollWheel 1.8s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E1A24;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #25292B;
+  border-radius: 2px;
+  border: 1px solid rgba(196, 154, 89, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C49A59;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: #C49A59;
+  color: #0E1A24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scroll-wheel {
+    animation: none;
+  }
+}
